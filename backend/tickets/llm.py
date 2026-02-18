@@ -32,9 +32,9 @@ def classify_ticket(description: str) -> dict:
     Returns a dict with suggested_category and suggested_priority.
     On any failure, returns None values so the frontend degrades gracefully.
     """
-    api_key = os.environ.get("LLM_API_KEY", "")
+    api_key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("LLM_API_KEY", "")
     if not api_key:
-        return {"suggested_category": None, "suggested_priority": None, "error": "LLM_API_KEY not configured"}
+        return {"suggested_category": None, "suggested_priority": None, "error": "LLM_API_KEY or ANTHROPIC_API_KEY not configured"}
 
     try:
         import anthropic
