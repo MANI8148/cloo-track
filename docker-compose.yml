@@ -24,6 +24,7 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/supporttickets
       LLM_API_KEY: ${LLM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-support-ticket-key}
       DEBUG: "1"
       ALLOWED_HOSTS: "*"

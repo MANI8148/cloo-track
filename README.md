@@ -6,7 +6,7 @@ A full-stack support ticket system with AI-powered triage using Claude (Anthropi
 
 - **Backend**: Django 4.2 + Django REST Framework + PostgreSQL
 - **Frontend**: React 18
-- **LLM**: Anthropic Claude Haiku (`claude-haiku-4-5-20251001`)
+- **LLM**: Anthropic Claude 3.5 Haiku (`claude-3-5-haiku-20241022`)
 - **Infrastructure**: Docker + Docker Compose
 
 ## Quick Start
