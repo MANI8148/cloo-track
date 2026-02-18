@@ -48,16 +48,15 @@ export default function TicketList({ refreshKey }) {
 
   useEffect(() => {
     fetchTickets(filters);
-  }, [refreshKey, fetchTickets]); // refetch when parent increments refreshKey
+  }, [refreshKey, fetchTickets, filters]); // refetch when parent increments refreshKey OR filters change
 
   const handleFilter = (e) => {
     const updated = { ...filters, [e.target.name]: e.target.value };
     setFilters(updated);
+    // Debounce search, but let useEffect handle the state-driven refetch for selects
     if (e.target.name === "search") {
       clearTimeout(searchTimer.current);
       searchTimer.current = setTimeout(() => fetchTickets(updated), 300);
-    } else {
-      fetchTickets(updated);
     }
   };
 

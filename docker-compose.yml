@@ -11,7 +11,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -24,7 +24,9 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/supporttickets
       LLM_API_KEY: ${LLM_API_KEY:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-support-ticket-key}
       DEBUG: "1"
+      ALLOWED_HOSTS: "*"
     depends_on:
       db:
         condition: service_healthy

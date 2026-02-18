@@ -1,4 +1,4 @@
-from django.db.models import Count, Q
+from django.db.models import Avg, Count, Q
 from django.db.models.functions import TruncDate
 from rest_framework import status
 from rest_framework.response import Response
@@ -58,18 +58,14 @@ class StatsView(APIView):
         total = Ticket.objects.count()
         open_count = Ticket.objects.filter(status="open").count()
 
-        # Average tickets per day — use DB-level aggregation
-        daily_counts = (
+        # Average tickets per day via ORM aggregation
+        avg_per_day_qs = (
             Ticket.objects.annotate(date=TruncDate("created_at"))
             .values("date")
             .annotate(count=Count("id"))
+            .aggregate(avg=Avg("count"))
         )
-        if daily_counts:
-            avg_per_day = round(
-                sum(d["count"] for d in daily_counts) / len(daily_counts), 1
-            )
-        else:
-            avg_per_day = 0.0
+        avg_per_day = round(avg_per_day_qs["avg"] or 0.0, 1)
 
         # Priority breakdown via ORM annotate
         priority_qs = Ticket.objects.values("priority").annotate(count=Count("id"))
